@@ -14,6 +14,7 @@ export interface RoomState {
   status: RoomStatus
   currentRound: number
   duration: number
+  currentWord: string | null
   submittedCount: number
 }
 

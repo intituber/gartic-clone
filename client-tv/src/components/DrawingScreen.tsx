@@ -27,10 +27,10 @@ export default function DrawingScreen() {
         <div className="mb-3 text-xl font-semibold uppercase tracking-widest text-indigo-400">
           Round {room.currentRound}
         </div>
-        <h1 className="text-6xl font-black">Drawing in progress…</h1>
-        <p className="mt-4 text-2xl text-slate-400">
-          Draw the word on your phone before time runs out!
-        </p>
+        <p className="text-2xl text-slate-400">Draw this word on your phone!</p>
+        <h1 className="mt-4 text-9xl font-black uppercase tracking-tight text-white">
+          {room.currentWord}
+        </h1>
       </div>
 
       <div className="flex items-center gap-6 rounded-3xl border border-slate-800 bg-slate-900 px-12 py-8">

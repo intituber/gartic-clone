@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Check, Eraser, Palette, Send, Timer, Undo2 } from 'lucide-react'
 import { useGame } from '../context/GameContext'
+import { useSocket } from '../context/SocketContext'
 
 const COLORS = ['#111827', '#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7']
 
 export default function DrawingScreen() {
   const { round, submitted, submitDrawing } = useGame()
+  const { socket } = useSocket()
+  const finishRef = useRef<() => void>(() => {})
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const drawingRef = useRef(false)
   const undoStack = useRef<ImageData[]>([])
@@ -20,6 +23,16 @@ export default function DrawingScreen() {
     submittedRef.current = true
     submitDrawing(canvasRef.current.toDataURL('image/png'))
   }
+  finishRef.current = finish
+
+  useEffect(() => {
+    if (!socket) return
+    const onTimeUp = () => finishRef.current()
+    socket.on('timeUp', onTimeUp)
+    return () => {
+      socket.off('timeUp', onTimeUp)
+    }
+  }, [socket])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -44,7 +57,7 @@ export default function DrawingScreen() {
       setRemaining((value) => {
         if (value <= 1) {
           clearInterval(interval)
-          finish()
+          setTimeout(() => finishRef.current(), 0)
           return 0
         }
         return value - 1

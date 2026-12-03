@@ -55,6 +55,7 @@ function publicRoom(room) {
     status: room.status, // lobby | drawing | gallery
     currentRound: room.currentRound,
     duration: ROUND_DURATION,
+    currentWord: room.status === 'drawing' ? room.currentWord : null,
     submittedCount: Object.keys(room.submissions).length,
   };
 }
@@ -69,11 +70,11 @@ function shuffle(list) {
 }
 
 function assignWords(room) {
-  const offset = (room.currentRound - 1) % room.unit.words.length;
+  const word = room.unit.words[(room.currentRound - 1) % room.unit.words.length];
+  room.currentWord = word;
   room.playerWords = {};
-  room.players.forEach((player, index) => {
-    const wordIndex = (offset + index) % room.unit.words.length;
-    room.playerWords[player.id] = room.unit.words[wordIndex];
+  room.players.forEach((player) => {
+    room.playerWords[player.id] = word;
   });
 }
 
@@ -122,7 +123,10 @@ function beginRound(room) {
     });
   });
 
-  room.timer = setTimeout(() => endRound(room.id), ROUND_DURATION * 1000);
+  room.timer = setTimeout(() => {
+    io.to(room.id).emit('timeUp');
+    room.timer = setTimeout(() => endRound(room.id), 4000);
+  }, ROUND_DURATION * 1000);
 }
 
 function findPlayerRoom(socketId) {
