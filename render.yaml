@@ -19,7 +19,6 @@ services:
   - type: web
     name: gartic-tv-aula
     runtime: static
-    plan: free
     buildCommand: npm --prefix client-tv ci && npm --prefix client-tv run build
     staticPublishPath: client-tv/dist
     routes:
@@ -39,7 +38,6 @@ services:
   - type: web
     name: gartic-mobile-aula
     runtime: static
-    plan: free
     buildCommand: npm --prefix client-mobile ci && npm --prefix client-mobile run build
     staticPublishPath: client-mobile/dist
     routes:
