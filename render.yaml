@@ -1,0 +1,55 @@
+# Render Blueprint: 1 servidor Socket.io + 2 sitios estáticos (plan Free).
+# Si alguno de estos nombres ya está ocupado, cámbialo aquí y actualiza también
+# las URLs en las variables VITE_SERVER_URL / VITE_MOBILE_URL de abajo.
+
+services:
+  - type: web
+    name: gartic-socket-aula
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix server install
+    startCommand: npm --prefix server start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: ROUND_DURATION
+        value: '20'
+
+  - type: web
+    name: gartic-tv-aula
+    runtime: static
+    plan: free
+    buildCommand: npm --prefix client-tv ci && npm --prefix client-tv run build
+    staticPublishPath: client-tv/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: SKIP_INSTALL_DEPS
+        value: 'true'
+      - key: VITE_SERVER_URL
+        value: https://gartic-socket-aula.onrender.com
+      - key: VITE_MOBILE_URL
+        value: https://gartic-mobile-aula.onrender.com
+
+  - type: web
+    name: gartic-mobile-aula
+    runtime: static
+    plan: free
+    buildCommand: npm --prefix client-mobile ci && npm --prefix client-mobile run build
+    staticPublishPath: client-mobile/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: SKIP_INSTALL_DEPS
+        value: 'true'
+      - key: VITE_SERVER_URL
+        value: https://gartic-socket-aula.onrender.com

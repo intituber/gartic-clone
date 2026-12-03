@@ -1,0 +1,23 @@
+name: Mantener Render despierto
+
+# Render Free duerme el servidor tras 15 min sin tráfico entrante.
+# Un ping cada 8 min a /health lo mantiene activo sin abrir puertos locales.
+
+on:
+  schedule:
+    - cron: '*/8 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /health
+        run: |
+          url="${{ vars.RENDER_URL }}"
+          if [ -z "$url" ]; then
+            echo "Configura la variable de repositorio RENDER_URL con la URL del servidor (https://...onrender.com)"
+            exit 1
+          fi
+          curl -fsS --retry 2 --retry-delay 3 --max-time 25 "$url/health"
+          echo "Servidor OK: $url"
