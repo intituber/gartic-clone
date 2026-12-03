@@ -41,14 +41,22 @@ Open the TV app on the big screen and the phone app on your phone (both machines
 | `PORT` | `server` | Server port (default `3000`). |
 | `ROUND_DURATION` | `server` | Seconds per drawing round (default `20`). |
 
+## Features
+
+- Palabras propias editables desde la TV, cantidad de rondas (palabras sin repetir) y pista en español a mitad de ronda.
+- Dibujo en vivo en la TV, descarga de galería (collage PNG / imagen individual).
+- Herramientas del celular: lápiz, goma, balde de pintura, 14 colores, deshacer.
+- Reconexión automática de TV y celulares (sobreviven a recargar la página o perder señal).
+- Sonidos (cuenta regresiva en los últimos 5 s, botón de silencio) y votación 1–5 ⭐ al final con podio.
+
 ## Game flow
 
 1. Host picks one of the five vocabulary units and creates a room.
 2. Players scan the QR code (or type the room code) and enter a name.
-3. Host presses **Play**. Every player receives a word privately and has 20 seconds to draw it.
-4. Drawings are sent to the server when the player taps **Send** or when the timer expires.
-5. The TV shows the gallery; tap a drawing to enlarge it.
-6. Host presses **Next Round** to hand out new words and start again.
+3. Host presses **Play**. The word is shown big on the TV and every player has 20 seconds to draw it.
+4. Drawings are sent when the player taps **Send** or automatically when the timer expires.
+5. The TV shows the round gallery; tap a drawing to enlarge/download it.
+6. Host presses **Next Round**. After the last round: **Final vote** (1–5 stars per drawing, one by one) and the podium.
 
 ## Deploy gratuito en la nube (sin abrir puertos)
 

@@ -1,11 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Check, Play, RotateCcw, Users } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
 import { useGame } from '../context/GameContext'
+import { sounds } from '../lib/sound'
 
 export default function WaitingScreen() {
   const { room, joinUrl, startGame, reset, error } = useGame()
   const [copied, setCopied] = useState(false)
+  const count = room?.players.length ?? 0
+  const previous = useRef(0)
+
+  useEffect(() => {
+    if (count > previous.current) sounds.join()
+    previous.current = count
+  }, [count])
 
   if (!room) return null
 
@@ -59,7 +67,9 @@ export default function WaitingScreen() {
               room.players.map((player) => (
                 <div
                   key={player.id}
-                  className="rounded-2xl bg-slate-800 px-6 py-4 text-xl font-semibold"
+                  className={`rounded-2xl bg-slate-800 px-6 py-4 text-xl font-semibold ${
+                    player.connected ? '' : 'opacity-40'
+                  }`}
                 >
                   {player.username}
                 </div>
@@ -69,6 +79,7 @@ export default function WaitingScreen() {
 
           <div className="mt-6 rounded-2xl bg-slate-900 p-5 text-slate-400">
             <span className="font-semibold text-slate-200">Unit:</span> {room.unitName}
+            <span className="ml-3 text-slate-500">· {room.totalRounds} rounds</span>
           </div>
 
           <button

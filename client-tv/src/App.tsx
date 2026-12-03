@@ -6,6 +6,9 @@ import Lobby from './components/Lobby'
 import WaitingScreen from './components/WaitingScreen'
 import DrawingScreen from './components/DrawingScreen'
 import GalleryScreen from './components/GalleryScreen'
+import VotingScreen from './components/VotingScreen'
+import ResultsScreen from './components/ResultsScreen'
+import MuteButton from './components/MuteButton'
 
 function HostApp() {
   const { isConnected } = useSocket()
@@ -34,9 +37,14 @@ function HostApp() {
         <WaitingScreen />
       ) : room.status === 'drawing' ? (
         <DrawingScreen />
-      ) : (
+      ) : room.status === 'gallery' ? (
         <GalleryScreen />
+      ) : room.status === 'voting' ? (
+        <VotingScreen />
+      ) : (
+        <ResultsScreen />
       )}
+      <MuteButton />
 
       {error && (
         <div className="fixed bottom-8 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-red-600 px-6 py-4 text-lg font-semibold text-white shadow-xl">

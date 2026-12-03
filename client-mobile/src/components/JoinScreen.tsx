@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { LoaderCircle, QrCode, Users } from 'lucide-react'
 import { useGame } from '../context/GameContext'
+import { sounds } from '../lib/sound'
 import { useSocket } from '../context/SocketContext'
 
 export default function JoinScreen() {
@@ -22,6 +23,7 @@ export default function JoinScreen() {
     const name = username.trim()
     if (!code || !name) return
     localStorage.setItem('gartic-name', name)
+    sounds.join()
     joinRoom(code, name)
   }
 

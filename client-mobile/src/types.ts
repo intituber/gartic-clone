@@ -1,8 +1,9 @@
-export type RoomStatus = 'lobby' | 'drawing' | 'gallery'
+export type RoomStatus = 'lobby' | 'drawing' | 'gallery' | 'voting' | 'results'
 
 export interface Player {
   id: string
   username: string
+  connected: boolean
 }
 
 export interface RoomState {
@@ -13,12 +14,20 @@ export interface RoomState {
   players: Player[]
   status: RoomStatus
   currentRound: number
+  totalRounds: number
   duration: number
+  hintsEnabled: boolean
+  hint: { translation: string } | null
   currentWord: string | null
+  roundEndsIn: number
   submittedCount: number
+  submittedIds: string[]
+  participantCount: number
 }
 
 export interface Drawing {
+  key: string
+  round: number
   playerId: string
   username: string
   word: string
@@ -27,6 +36,38 @@ export interface Drawing {
 
 export interface RoundInfo {
   round: number
+  totalRounds: number
   word: string
   duration: number
+  total: number
+  submitted: boolean
+}
+
+export interface VoteState {
+  index: number
+  total: number
+  drawing: Drawing
+  endsIn: number
+  duration: number
+  votedCount: number
+  eligibleCount: number
+}
+
+export interface ScoredDrawing extends Drawing {
+  points: number
+  votes: number
+  average: number
+}
+
+export interface RankingEntry {
+  playerId: string
+  username: string
+  points: number
+  drawings: number
+}
+
+export interface ResultsPayload {
+  ranking: RankingEntry[]
+  best: ScoredDrawing | null
+  all: ScoredDrawing[]
 }

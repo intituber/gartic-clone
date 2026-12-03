@@ -6,6 +6,9 @@ import JoinScreen from './components/JoinScreen'
 import WaitingScreen from './components/WaitingScreen'
 import DrawingScreen from './components/DrawingScreen'
 import GalleryScreen from './components/GalleryScreen'
+import VotingScreen from './components/VotingScreen'
+import ResultsScreen from './components/ResultsScreen'
+import MuteButton from './components/MuteButton'
 
 function MobileApp() {
   const { isConnected } = useSocket()
@@ -32,6 +35,9 @@ function MobileApp() {
       {phase === 'waiting' && <WaitingScreen />}
       {phase === 'drawing' && <DrawingScreen key={round?.round ?? 0} />}
       {phase === 'gallery' && <GalleryScreen />}
+      {phase === 'voting' && <VotingScreen />}
+      {phase === 'results' && <ResultsScreen />}
+      <MuteButton />
 
       {error && (
         <div className="fixed inset-x-4 bottom-6 z-[60] rounded-xl bg-red-600 px-5 py-4 text-center font-semibold shadow-xl">
